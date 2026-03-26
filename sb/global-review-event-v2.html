@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Review Event v2 - MUSINSA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;800&display=swap');
+
+  :root {
+    --black: #111111;
+    --white: #FFFFFF;
+    --gray-50: #F8F8F8;
+    --gray-100: #F0F0F0;
+    --gray-200: #E0E0E0;
+    --gray-300: #C0C0C0;
+    --gray-500: #888888;
+    --gray-700: #444444;
+    --gray-900: #1A1A1A;
+    --accent: #FF4B00;
+    --accent-light: #FF6B2C;
+    --point-gold: #FFD700;
+    --point-bg: #FFF8E6;
+    --success: #00C853;
+    --tier-bronze: #CD7F32;
+    --tier-silver: #C0C0C0;
+    --tier-gold: #FFD700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans JP', -apple-system, sans-serif;
+    background: var(--gray-100);
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-wrapper {
+    display: flex;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  /* === PHONE FRAME === */
+  .phone-frame {
+    flex: 1;
+    max-width: 420px;
+    min-width: 360px;
+    background: var(--white);
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .phone-frame::before {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 28px;
+    background: var(--black);
+    border-radius: 0 0 16px 16px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+
+  .phone-content {
+    height: 780px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    position: relative;
+  }
+
+  .phone-content::-webkit-scrollbar { width: 0; }
+
+  /* === HEADER === */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .app-header .back-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--black); text-decoration: none; }
+  .app-header .logo { font-weight: 800; font-size: 16px; letter-spacing: -0.5px; }
+  .app-header .share-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gray-500); cursor: pointer; }
+
+  /* === KV HERO (enhanced) === */
+  .kv-hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    color: var(--white);
+    padding: 40px 28px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kv-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 70% 30%, rgba(255,75,0,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(255,215,0,0.1) 0%, transparent 50%);
+    animation: shimmer 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes shimmer { 0% { transform: rotate(0deg); } 100% { transform: rotate(5deg); } }
+
+  .kv-hero .badge {
+    display: inline-block;
+    background: rgba(255,75,0,0.2);
+    border: 1px solid rgba(255,75,0,0.4);
+    color: var(--accent-light);
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px; margin-bottom: 16px; position: relative;
+  }
+
+  .kv-hero h1 { font-size: 26px; font-weight: 800; line-height: 1.25; letter-spacing: -0.5px; margin-bottom: 12px; position: relative; }
+  .kv-hero h1 .highlight { color: var(--point-gold); }
+  .kv-hero .subtitle { font-size: 13px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,0.7); margin-bottom: 20px; position: relative; }
+
+  .kv-hero .points-visual {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,215,0,0.15); border: 1px solid rgba(255,215,0,0.3);
+    padding: 10px 20px; border-radius: 12px; margin-bottom: 16px; position: relative;
+  }
+
+  .kv-hero .points-visual .coin {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; color: #7A5900;
+    box-shadow: 0 2px 8px rgba(255,165,0,0.4);
+    animation: coinBounce 2s ease-in-out infinite;
+  }
+
+  @keyframes coinBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .kv-hero .points-visual span { font-size: 18px; font-weight: 700; color: var(--point-gold); }
+  .kv-hero .period { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 2px; position: relative; }
+
+  /* === NEW: Countdown Timer === */
+  .countdown-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    position: relative;
+  }
+
+  .countdown-unit {
+    text-align: center;
+  }
+
+  .countdown-unit .num {
+    display: block;
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    font-size: 20px; font-weight: 800; color: var(--white);
+    line-height: 44px;
+    backdrop-filter: blur(8px);
+  }
+
+  .countdown-unit .lbl {
+    font-size: 9px; font-weight: 500; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+  }
+
+  .countdown-colon {
+    font-size: 20px; font-weight: 800; color: rgba(255,255,255,0.3);
+    line-height: 44px;
+  }
+
+  /* === NEW: Live Counter === */
+  .live-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #E8F5E9, #F1F8E9);
+    font-size: 13px; font-weight: 600; color: #2E7D32;
+    position: relative;
+  }
+
+  .live-counter .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #00C853;
+    animation: livePulse 1.5s infinite;
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,200,83,0.4); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,200,83,0); }
+  }
+
+  .live-counter .count-num {
+    font-weight: 800; font-size: 15px; color: #1B5E20;
+  }
+
+  /* === NAV TABS === */
+  .nav-tabs {
+    display: flex; border-bottom: 1px solid var(--gray-200);
+    position: sticky; top: 56px; z-index: 4; background: var(--white);
+  }
+
+  .nav-tabs button {
+    flex: 1; padding: 14px 8px; font-size: 12px; font-weight: 600;
+    color: var(--gray-500); background: none; border: none;
+    border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s;
+  }
+
+  .nav-tabs button.active { color: var(--black); border-bottom-color: var(--black); }
+
+  /* === SECTIONS === */
+  .section { padding: 28px 24px; }
+  .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 20px; text-align: center; }
+
+  /* === BENEFIT CARD === */
+  .benefit-card {
+    background: linear-gradient(135deg, #FFF8E6 0%, #FFF2D1 100%);
+    border-radius: 20px; padding: 28px 24px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  .benefit-card::after {
+    content: ''; position: absolute; top: -20px; right: -20px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(255,165,0,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .benefit-card .reward-amount { font-size: 48px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .benefit-card .reward-label { font-size: 18px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .benefit-card .reward-note { font-size: 13px; color: var(--gray-500); font-weight: 500; }
+  .benefit-card .reward-equiv { display: inline-block; margin-top: 12px; background: var(--white); padding: 8px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--gray-700); }
+
+  /* === NEW: Tier Rewards === */
+  .tier-section {
+    margin-top: 20px;
+  }
+
+  .tier-title {
+    font-size: 14px; font-weight: 700; color: var(--gray-700);
+    text-align: center; margin-bottom: 16px;
+  }
+
+  .tier-title .emoji { font-size: 18px; }
+
+  .tier-cards {
+    display: flex; gap: 8px;
+  }
+
+  .tier-card {
+    flex: 1;
+    border-radius: 14px;
+    padding: 16px 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .tier-card:hover { transform: translateY(-2px); }
+
+  .tier-card.bronze {
+    background: linear-gradient(135deg, #FFF0E0, #FFE0C0);
+    border: 1px solid rgba(205,127,50,0.2);
+  }
+
+  .tier-card.silver {
+    background: linear-gradient(135deg, #F5F5F5, #E8E8E8);
+    border: 1px solid rgba(192,192,192,0.3);
+  }
+
+  .tier-card.gold {
+    background: linear-gradient(135deg, #FFF8E1, #FFE082);
+    border: 1px solid rgba(255,215,0,0.3);
+  }
+
+  .tier-card .tier-icon { font-size: 24px; margin-bottom: 6px; }
+
+  .tier-card .tier-count {
+    font-size: 11px; font-weight: 700; color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .tier-card .tier-bonus {
+    font-size: 16px; font-weight: 900;
+  }
+
+  .tier-card.bronze .tier-bonus { color: #8D5524; }
+  .tier-card.silver .tier-bonus { color: #616161; }
+  .tier-card.gold .tier-bonus { color: #F57F17; }
+
+  .tier-card .tier-detail {
+    font-size: 10px; color: var(--gray-500); margin-top: 4px; line-height: 1.3;
+  }
+
+  /* === NEW: Best Reviews Carousel === */
+  .best-reviews {
+    margin-top: 24px;
+  }
+
+  .best-reviews-title {
+    font-size: 14px; font-weight: 700; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .carousel-wrapper {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    display: flex;
+    gap: 12px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .carousel-wrapper::-webkit-scrollbar { height: 0; }
+
+  .review-card {
+    flex-shrink: 0;
+    width: 260px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 16px;
+    scroll-snap-align: start;
+    transition: transform 0.2s;
+  }
+
+  .review-card:hover { transform: translateY(-2px); }
+
+  .review-card .rc-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+
+  .review-card .rc-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gray-200), var(--gray-100));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--gray-500);
+  }
+
+  .review-card .rc-name { font-size: 12px; font-weight: 600; }
+  .review-card .rc-item { font-size: 10px; color: var(--gray-500); }
+  .review-card .rc-stars { color: #FFB800; font-size: 12px; margin-bottom: 8px; }
+  .review-card .rc-text { font-size: 12px; color: var(--gray-700); line-height: 1.6; }
+
+  .review-card .rc-points-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 10px; padding: 4px 10px;
+    background: #E8F5E9; border-radius: 6px;
+    font-size: 11px; font-weight: 700; color: #2E7D32;
+  }
+
+  /* === GUIDE STEPS === */
+  .guide-section { background: var(--gray-50); }
+
+  .step-list { display: flex; flex-direction: column; gap: 20px; }
+
+  .step-item { display: flex; gap: 16px; align-items: flex-start; }
+
+  .step-num {
+    flex-shrink: 0; width: 40px; height: 40px;
+    background: var(--black); color: var(--white); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+  }
+
+  .step-num.final { background: var(--accent); }
+  .step-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-body p { font-size: 13px; color: var(--gray-500); line-height: 1.5; }
+
+  .info-table { width: 100%; margin-top: 16px; }
+
+  .info-row {
+    display: flex; padding: 12px 0; border-bottom: 1px solid var(--gray-100); font-size: 13px;
+  }
+
+  .info-row .label { flex-shrink: 0; width: 90px; font-weight: 600; color: var(--gray-500); }
+  .info-row .value { color: var(--gray-900); font-weight: 500; }
+
+  /* === Review Mockup === */
+  .review-mockup {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 16px; padding: 20px; margin: 20px 0;
+  }
+
+  .review-mockup .stars { color: #FFB800; font-size: 18px; margin-bottom: 8px; }
+  .review-mockup .review-text { font-size: 13px; color: var(--gray-700); line-height: 1.6; }
+
+  .review-mockup .review-hint {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--gray-100);
+    font-size: 12px; color: var(--accent); font-weight: 500;
+  }
+
+  /* === NEW: Point Timeline === */
+  .point-timeline {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .point-timeline .pt-title {
+    font-size: 12px; font-weight: 700; color: var(--gray-700);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  }
+
+  .pt-flow {
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+  }
+
+  .pt-flow::before {
+    content: '';
+    position: absolute; top: 18px; left: 40px; right: 40px; height: 2px;
+    background: var(--gray-200);
+  }
+
+  .pt-node {
+    text-align: center; position: relative; z-index: 1;
+  }
+
+  .pt-node .pt-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; margin: 0 auto 6px;
+    background: var(--white); border: 2px solid var(--gray-200);
+  }
+
+  .pt-node.active .pt-icon { border-color: var(--accent); background: #FFF3E0; }
+  .pt-node.done .pt-icon { border-color: var(--success); background: #E8F5E9; }
+
+  .pt-node .pt-label { font-size: 10px; font-weight: 600; color: var(--gray-500); }
+  .pt-node .pt-date { font-size: 9px; color: var(--gray-300); margin-top: 2px; }
+
+  /* === CTA === */
+  .cta-btn {
+    display: block; width: 100%; padding: 16px;
+    background: var(--black); color: var(--white);
+    font-size: 15px; font-weight: 700;
+    border: none; border-radius: 12px;
+    cursor: pointer; text-align: center;
+    margin-top: 24px; transition: all 0.2s;
+  }
+
+  .cta-btn:hover { background: var(--gray-900); transform: translateY(-1px); }
+
+  /* === NEW: Floating CTA === */
+  .floating-cta {
+    position: sticky;
+    bottom: 0; left: 0; right: 0;
+    padding: 12px 20px 16px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.95) 30%, white 100%);
+    z-index: 6;
+  }
+
+  .floating-cta-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--accent), #FF6B2C);
+    color: var(--white);
+    font-size: 15px; font-weight: 700;
+    border: none; border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255,75,0,0.35);
+    transition: all 0.2s;
+    animation: ctaGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes ctaGlow {
+    0%, 100% { box-shadow: 0 4px 20px rgba(255,75,0,0.35); }
+    50% { box-shadow: 0 4px 30px rgba(255,75,0,0.55); }
+  }
+
+  .floating-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255,75,0,0.45); }
+
+  .floating-cta-btn .btn-coin {
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+  }
+
+  /* === NEW: Share Bar === */
+  .share-bar {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 16px 24px;
+    background: var(--gray-50);
+  }
+
+  .share-bar .share-label {
+    font-size: 12px; font-weight: 600; color: var(--gray-500);
+  }
+
+  .share-btn-social {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; border: none; cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .share-btn-social:hover { transform: scale(1.15); }
+  .share-btn-social.twitter { background: #1DA1F2; color: white; }
+  .share-btn-social.line { background: #00B900; color: white; }
+  .share-btn-social.link { background: var(--gray-200); color: var(--gray-700); }
+
+  /* === NOTICE === */
+  .notice-section { background: var(--gray-50); border-top: 1px solid var(--gray-200); }
+
+  .notice-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .notice-list li {
+    font-size: 12px; color: var(--gray-500); line-height: 1.6;
+    padding-left: 16px; position: relative;
+  }
+
+  .notice-list li::before { content: '\00B7'; position: absolute; left: 0; color: var(--gray-300); font-weight: 900; font-size: 16px; }
+
+  /* === LANG TOGGLE === */
+  .lang-toggle-bar { display: flex; justify-content: center; gap: 8px; padding: 16px 0 0; }
+
+  .lang-btn {
+    padding: 8px 24px; font-size: 13px; font-weight: 600;
+    border: 2px solid var(--gray-200); background: var(--white);
+    color: var(--gray-500); border-radius: 8px; cursor: pointer; transition: all 0.2s;
+  }
+
+  .lang-btn.active { border-color: var(--black); background: var(--black); color: var(--white); }
+
+  /* === META PANEL === */
+  .meta-panel { width: 340px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; }
+
+  .meta-card {
+    background: var(--white); border-radius: 16px; padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .meta-card h3 {
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--gray-500); margin-bottom: 16px;
+  }
+
+  .meta-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--gray-100); font-size: 13px; }
+  .meta-item:last-child { border-bottom: none; }
+  .meta-item .key { color: var(--gray-500); font-weight: 500; }
+  .meta-item .val { font-weight: 600; color: var(--gray-900); }
+
+  .timeline-list { display: flex; flex-direction: column; gap: 12px; }
+  .timeline-item { display: flex; gap: 12px; align-items: flex-start; font-size: 12px; }
+  .timeline-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; }
+  .timeline-dot.done { background: var(--success); }
+  .timeline-dot.active { background: var(--accent); animation: pulse 1.5s infinite; }
+  .timeline-dot.pending { background: var(--gray-300); }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,75,0,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(255,75,0,0); }
+  }
+
+  .timeline-item .t-label { font-weight: 600; color: var(--gray-700); }
+  .timeline-item .t-assignee { color: var(--gray-500); }
+
+  .link-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .link-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px; background: var(--gray-50); border-radius: 10px;
+    font-size: 12px; color: var(--gray-700); text-decoration: none;
+    font-weight: 500; transition: background 0.2s;
+  }
+
+  .link-item:hover { background: var(--gray-100); }
+  .link-item .icon { font-size: 16px; }
+
+  /* === NEW: Improvement Notes in Meta === */
+  .improvement-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 4px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.3px;
+  }
+
+  .improvement-tag.new { background: #E8F5E9; color: #2E7D32; }
+  .improvement-tag.enhanced { background: #E3F2FD; color: #1565C0; }
+
+  .improvement-list {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .improvement-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 12px; background: var(--gray-50); border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .improvement-item .imp-num {
+    flex-shrink: 0;
+    width: 20px; height: 20px; border-radius: 6px;
+    background: var(--accent); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800;
+  }
+
+  .improvement-item .imp-text { color: var(--gray-700); line-height: 1.5; }
+  .improvement-item .imp-text strong { color: var(--gray-900); }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 900px) {
+    .page-wrapper { flex-direction: column; align-items: center; }
+    .meta-panel { width: 100%; max-width: 420px; }
+  }
+
+  .lang-jp { display: none; }
+  .lang-en { display: block; }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <!-- === PHONE === -->
+  <div class="phone-frame">
+    <div class="phone-content" id="phoneContent">
+      <div class="app-header">
+        <a class="back-btn">&larr;</a>
+        <div class="logo">MUSINSA</div>
+        <div class="share-btn">&#8599;</div>
+      </div>
+
+      <div class="lang-toggle-bar">
+        <button class="lang-btn active" onclick="switchLang('en')">EN</button>
+        <button class="lang-btn" onclick="switchLang('jp')">JP</button>
+      </div>
+
+      <!-- ===== ENGLISH ===== -->
+      <div class="lang-en" id="langEn">
+
+        <!-- KV Hero -->
+        <div class="kv-hero">
+          <div class="badge">GLOBAL EVENT</div>
+          <h1>Review Your Style,<br>Get <span class="highlight">Points</span></h1>
+          <p class="subtitle">Our new review feature is here.<br>Share your latest picks and earn rewards!</p>
+          <div class="points-visual">
+            <div class="coin">P</div>
+            <span>+200 Points per Review</span>
+          </div>
+          <p class="period">4 / 24 &mdash; 6 / 30</p>
+
+          <!-- NEW: Countdown -->
+          <div class="countdown-bar">
+            <div class="countdown-unit"><span class="num" id="cd-days-en">29</span><div class="lbl">Days</div></div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit"><span class="num" id="cd-hours-en">14</span><div class="lbl">Hours</div></div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit"><span class="num" id="cd-mins-en">32</span><div class="lbl">Mins</div></div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit"><span class="num" id="cd-secs-en">08</span><div class="lbl">Secs</div></div>
+          </div>
+        </div>
+
+        <!-- NEW: Live Counter -->
+        <div class="live-counter">
+          <div class="dot"></div>
+          <span><span class="count-num" id="liveCount-en">2,847</span> reviewers already joined</span>
+        </div>
+
+        <!-- Nav -->
+        <div class="nav-tabs">
+          <button class="active">Benefit</button>
+          <button>Guide</button>
+          <button>Reviews</button>
+          <button>Notice</button>
+        </div>
+
+        <!-- Benefit -->
+        <div class="section">
+          <div class="section-title">Event Benefit</div>
+          <div class="benefit-card">
+            <div class="reward-amount">200</div>
+            <div class="reward-label">Points for Every Review</div>
+            <div class="reward-note">Write a review &amp; get rewarded</div>
+            <div class="reward-equiv">200 Points = $2</div>
+          </div>
+
+          <!-- NEW: Tier Rewards -->
+          <div class="tier-section">
+            <div class="tier-title"><span class="emoji">&#127942;</span> Write More, Earn More!</div>
+            <div class="tier-cards">
+              <div class="tier-card bronze">
+                <div class="tier-icon">&#129353;</div>
+                <div class="tier-count">3 Reviews</div>
+                <div class="tier-bonus">+300P</div>
+                <div class="tier-detail">Bonus points</div>
+              </div>
+              <div class="tier-card silver">
+                <div class="tier-icon">&#129352;</div>
+                <div class="tier-count">5 Reviews</div>
+                <div class="tier-bonus">+700P</div>
+                <div class="tier-detail">Bonus points</div>
+              </div>
+              <div class="tier-card gold">
+                <div class="tier-icon">&#129351;</div>
+                <div class="tier-count">10 Reviews</div>
+                <div class="tier-bonus">+2,000P</div>
+                <div class="tier-detail">+ Exclusive coupon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide -->
+        <div class="section guide-section">
+          <div class="section-title">How to Participate</div>
+
+          <div class="info-table">
+            <div class="info-row">
+              <div class="label">Period</div>
+              <div class="value">2026.04.24 ~ 06.30</div>
+            </div>
+            <div class="info-row">
+              <div class="label">Eligibility</div>
+              <div class="value">Customers who write a review during the event period</div>
+            </div>
+          </div>
+
+          <div class="step-list" style="margin-top: 28px;">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h4>Purchase items from MUSINSA</h4>
+                <p>Browse and shop your favorite styles</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h4>Write a review after delivery</h4>
+                <p>Reviews can be written up to 30 days after purchase confirmation</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-mockup">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-text">"Perfect fit! I ordered my usual size M and it fits just right. The fabric is soft and great for layering this spring."</div>
+            <div class="review-hint">&#128172; Share your experience with the fit, size, and styling.</div>
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num final">3</div>
+              <div class="step-body">
+                <h4>Get 200 Points!</h4>
+                <p>Points will be credited within 2 weeks of review.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- NEW: Point Timeline Visual -->
+          <div class="point-timeline">
+            <div class="pt-title">&#9201; Point Credit Timeline</div>
+            <div class="pt-flow">
+              <div class="pt-node active">
+                <div class="pt-icon">&#9997;</div>
+                <div class="pt-label">Write</div>
+                <div class="pt-date">Day 1</div>
+              </div>
+              <div class="pt-node">
+                <div class="pt-icon">&#9989;</div>
+                <div class="pt-label">Approve</div>
+                <div class="pt-date">~1 week</div>
+              </div>
+              <div class="pt-node done">
+                <div class="pt-icon">&#127881;</div>
+                <div class="pt-label">Get Points</div>
+                <div class="pt-date">~2 weeks</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="cta-btn">Write a Review &amp; Get Points</button>
+        </div>
+
+        <!-- NEW: Best Reviews -->
+        <div class="section" style="padding-top: 0;">
+          <div class="best-reviews">
+            <div class="best-reviews-title">&#128293; Popular Reviews</div>
+            <div class="carousel-wrapper">
+              <div class="review-card">
+                <div class="rc-header">
+                  <div class="rc-avatar">J</div>
+                  <div>
+                    <div class="rc-name">John D.</div>
+                    <div class="rc-item">Oversized Cotton Tee - White / L</div>
+                  </div>
+                </div>
+                <div class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="rc-text">Amazing quality for the price. The oversized fit is perfect for my street style. Fabric feels premium and doesn't shrink after wash.</div>
+                <div class="rc-points-badge">&#10003; +200P earned</div>
+              </div>
+              <div class="review-card">
+                <div class="rc-header">
+                  <div class="rc-avatar">S</div>
+                  <div>
+                    <div class="rc-name">Sarah K.</div>
+                    <div class="rc-item">Wide Leg Denim - Blue / S</div>
+                  </div>
+                </div>
+                <div class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                <div class="rc-text">Love the wide leg silhouette! True to size. The denim is thick but still comfortable. Goes well with crop tops for spring.</div>
+                <div class="rc-points-badge">&#10003; +200P earned</div>
+              </div>
+              <div class="review-card">
+                <div class="rc-header">
+                  <div class="rc-avatar">M</div>
+                  <div>
+                    <div class="rc-name">Mike T.</div>
+                    <div class="rc-item">Nylon Windbreaker - Black / M</div>
+                  </div>
+                </div>
+                <div class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="rc-text">Super lightweight and packable. Great for unpredictable spring weather. The black color is versatile and looks clean.</div>
+                <div class="rc-points-badge">&#10003; +200P earned</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SNS Share -->
+        <div class="share-bar">
+          <span class="share-label">Share & invite friends</span>
+          <button class="share-btn-social twitter" title="X (Twitter)">&#120143;</button>
+          <button class="share-btn-social line" title="LINE">L</button>
+          <button class="share-btn-social link" title="Copy Link">&#128279;</button>
+        </div>
+
+        <!-- Notice -->
+        <div class="section notice-section">
+          <div class="section-title" style="font-size:14px; color: var(--gray-500);">Notice</div>
+          <ul class="notice-list">
+            <li>Only approved reviews are eligible to receive points.</li>
+            <li>Only reviews written during the event period (2026.04.24-06.30) will be accepted.</li>
+            <li>Duplicate reviews for the same product may be restricted.</li>
+            <li>Spam or abusive reviews, including meaningless repetitive phrases or inappropriate content, will be excluded.</li>
+            <li>Review verification takes up to 1 week. Once approved, points will be credited within 2 weeks.</li>
+            <li>The event operation method, period, and point reward policy may be changed due to internal circumstances.</li>
+            <li>Tier bonus points are awarded once when the review count threshold is met during the event period.</li>
+          </ul>
+        </div>
+
+        <!-- Floating CTA -->
+        <div class="floating-cta">
+          <button class="floating-cta-btn">
+            <span class="btn-coin">P</span>
+            Write a Review &amp; Get 200P
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== JAPANESE ===== -->
+      <div class="lang-jp" id="langJp">
+
+        <div class="kv-hero">
+          <div class="badge">GLOBAL EVENT</div>
+          <h1>スタイルをレビューして<br><span class="highlight">ポイント</span>GET</h1>
+          <p class="subtitle">ついにレビュー機能が登場。<br>あなたの着こなしをシェアして特典を手に入れよう。</p>
+          <div class="points-visual">
+            <div class="coin">P</div>
+            <span>+200 ポイント / レビュー</span>
+          </div>
+          <p class="period">4月24日 &mdash; 6月30日</p>
+
+          <div class="countdown-bar">
+            <div class="countdown-unit"><span class="num" id="cd-days-jp">29</span><div class="lbl">Days</div></div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit"><span class="num" id="cd-hours-jp">14</span><div class="lbl">Hours</div></div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit"><span class="num" id="cd-mins-jp">32</span><div class="lbl">Mins</div></div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-unit"><span class="num" id="cd-secs-jp">08</span><div class="lbl">Secs</div></div>
+          </div>
+        </div>
+
+        <div class="live-counter">
+          <div class="dot"></div>
+          <span><span class="count-num" id="liveCount-jp">2,847</span> 人が参加中</span>
+        </div>
+
+        <div class="nav-tabs">
+          <button class="active">特典</button>
+          <button>参加方法</button>
+          <button>レビュー</button>
+          <button>注意事項</button>
+        </div>
+
+        <div class="section">
+          <div class="section-title">イベント特典</div>
+          <div class="benefit-card">
+            <div class="reward-amount">200</div>
+            <div class="reward-label">ポイント進呈</div>
+            <div class="reward-note">レビュー投稿でポイントをGET</div>
+            <div class="reward-equiv">200 Points &#8776; &#165;300</div>
+          </div>
+
+          <div class="tier-section">
+            <div class="tier-title"><span class="emoji">&#127942;</span> 書けば書くほどお得!</div>
+            <div class="tier-cards">
+              <div class="tier-card bronze">
+                <div class="tier-icon">&#129353;</div>
+                <div class="tier-count">3件</div>
+                <div class="tier-bonus">+300P</div>
+                <div class="tier-detail">ボーナス</div>
+              </div>
+              <div class="tier-card silver">
+                <div class="tier-icon">&#129352;</div>
+                <div class="tier-count">5件</div>
+                <div class="tier-bonus">+700P</div>
+                <div class="tier-detail">ボーナス</div>
+              </div>
+              <div class="tier-card gold">
+                <div class="tier-icon">&#129351;</div>
+                <div class="tier-count">10件</div>
+                <div class="tier-bonus">+2,000P</div>
+                <div class="tier-detail">+ 限定クーポン</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section guide-section">
+          <div class="section-title">参加方法</div>
+
+          <div class="info-table">
+            <div class="info-row">
+              <div class="label">開催期間</div>
+              <div class="value">2026.04.24 ~ 06.30</div>
+            </div>
+            <div class="info-row">
+              <div class="label">対象</div>
+              <div class="value">期間中にレビューを投稿したお客様</div>
+            </div>
+          </div>
+
+          <div class="step-list" style="margin-top: 28px;">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h4>MUSINSAで商品を購入</h4>
+                <p>お気に入りのスタイルを見つけてショッピング</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h4>配送完了後、レビューを投稿</h4>
+                <p>購入確定後、30日以内に投稿可能</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-mockup">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-text">「サイズ感ぴったり! いつものMサイズで注文しましたが、ジャストフィットでした。生地も柔らかく、春のレイヤードにぴったりです。」</div>
+            <div class="review-hint">&#128172; サイズ感やフィット感、スタイリングのコツをぜひシェアしてください。</div>
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num final">3</div>
+              <div class="step-body">
+                <h4>200ポイントGET!</h4>
+                <p>レビュー投稿から2週間以内に付与予定</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="point-timeline">
+            <div class="pt-title">&#9201; ポイント付与タイムライン</div>
+            <div class="pt-flow">
+              <div class="pt-node active">
+                <div class="pt-icon">&#9997;</div>
+                <div class="pt-label">投稿</div>
+                <div class="pt-date">当日</div>
+              </div>
+              <div class="pt-node">
+                <div class="pt-icon">&#9989;</div>
+                <div class="pt-label">承認</div>
+                <div class="pt-date">~1週間</div>
+              </div>
+              <div class="pt-node done">
+                <div class="pt-icon">&#127881;</div>
+                <div class="pt-label">付与</div>
+                <div class="pt-date">~2週間</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="cta-btn">レビューを書いてポイントGET</button>
+        </div>
+
+        <div class="section" style="padding-top: 0;">
+          <div class="best-reviews">
+            <div class="best-reviews-title">&#128293; 人気レビュー</div>
+            <div class="carousel-wrapper">
+              <div class="review-card">
+                <div class="rc-header">
+                  <div class="rc-avatar">Y</div>
+                  <div>
+                    <div class="rc-name">Yuki S.</div>
+                    <div class="rc-item">オーバーサイズTシャツ - ホワイト / L</div>
+                  </div>
+                </div>
+                <div class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="rc-text">価格に対してクオリティが素晴らしい。オーバーサイズのフィット感がストリートスタイルにぴったり。洗濯後も縮みません。</div>
+                <div class="rc-points-badge">&#10003; +200P 獲得済み</div>
+              </div>
+              <div class="review-card">
+                <div class="rc-header">
+                  <div class="rc-avatar">A</div>
+                  <div>
+                    <div class="rc-name">Aoi M.</div>
+                    <div class="rc-item">ワイドデニム - ブルー / S</div>
+                  </div>
+                </div>
+                <div class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                <div class="rc-text">ワイドシルエットが最高! サイズ通りでした。デニムは厚手でも快適。クロップトップとの春コーデにおすすめ。</div>
+                <div class="rc-points-badge">&#10003; +200P 獲得済み</div>
+              </div>
+              <div class="review-card">
+                <div class="rc-header">
+                  <div class="rc-avatar">K</div>
+                  <div>
+                    <div class="rc-name">Kenji T.</div>
+                    <div class="rc-item">ナイロンウィンドブレーカー - ブラック / M</div>
+                  </div>
+                </div>
+                <div class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="rc-text">超軽量でコンパクト。春の不安定な天気に最適。ブラックカラーは万能でクリーンな印象。</div>
+                <div class="rc-points-badge">&#10003; +200P 獲得済み</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-bar">
+          <span class="share-label">友達にシェア</span>
+          <button class="share-btn-social twitter" title="X (Twitter)">&#120143;</button>
+          <button class="share-btn-social line" title="LINE">L</button>
+          <button class="share-btn-social link" title="リンクコピー">&#128279;</button>
+        </div>
+
+        <div class="section notice-section">
+          <div class="section-title" style="font-size:14px; color: var(--gray-500);">注意事項</div>
+          <ul class="notice-list">
+            <li>投稿されたレビューのうち、承認完了となったレビューのみポイント付与の対象となります。</li>
+            <li>イベント期間（2026.04.24〜06.30）内に投稿されたレビューのみ対象となります。</li>
+            <li>同一商品の重複レビューは制限される場合があります。</li>
+            <li>意味のない繰り返し表現や不適切な内容など、スパム・不正レビューは対象外となります。</li>
+            <li>レビュー投稿後、承認まで最大1週間、承認から付与まで最大2週間ほどお時間をいただく場合がございます。</li>
+            <li>イベントの運営方法、期間、ポイント付与ポリシーは、社内事情により変更となる場合があります。</li>
+            <li>累積ボーナスポイントは、イベント期間中にレビュー件数が達成された時点で1回付与されます。</li>
+          </ul>
+        </div>
+
+        <div class="floating-cta">
+          <button class="floating-cta-btn">
+            <span class="btn-coin">P</span>
+            レビューを書いて200PをGET
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === META PANEL === -->
+  <div class="meta-panel">
+    <div class="meta-card">
+      <h3>Event Overview</h3>
+      <div class="meta-item"><span class="key">이벤트명</span><span class="val">글로벌 후기 이벤트</span></div>
+      <div class="meta-item"><span class="key">기간</span><span class="val">4/24 ~ 6/30</span></div>
+      <div class="meta-item"><span class="key">URL</span><span class="val" style="font-size:11px; font-family:monospace;">/promotion/reviewevent</span></div>
+      <div class="meta-item"><span class="key">대상 국가</span><span class="val">전체</span></div>
+      <div class="meta-item"><span class="key">언어</span><span class="val">영문 / 일문</span></div>
+      <div class="meta-item"><span class="key">디바이스</span><span class="val">PC / 모바일</span></div>
+    </div>
+
+    <div class="meta-card">
+      <h3>Team</h3>
+      <div class="meta-item"><span class="key">기획</span><span class="val">이환희</span></div>
+      <div class="meta-item"><span class="key">디자인</span><span class="val">최솔지</span></div>
+    </div>
+
+    <div class="meta-card">
+      <h3>Timeline</h3>
+      <div class="timeline-list">
+        <div class="timeline-item"><div class="timeline-dot active"></div><div><div class="t-label">이벤트 스킴 작성 및 개발 소요 확인</div><div class="t-assignee">소윤님</div></div></div>
+        <div class="timeline-item"><div class="timeline-dot active"></div><div><div class="t-label">이벤트 PRD 작성 (~3/28)</div><div class="t-assignee">환희</div></div></div>
+        <div class="timeline-item"><div class="timeline-dot pending"></div><div><div class="t-label">이벤트 페이지 및 배너 디자인 (5일 소요)</div><div class="t-assignee">솔지님</div></div></div>
+        <div class="timeline-item"><div class="timeline-dot pending"></div><div><div class="t-label">소셜 예고 페이지 + 오픈 후 독려 페이지 기획</div><div class="t-assignee">희온님</div></div></div>
+      </div>
+    </div>
+
+    <div class="meta-card">
+      <h3>Point Policy</h3>
+      <div style="font-size: 12px; color: var(--gray-700); line-height: 1.7;">
+        <p style="margin-bottom:8px;"><strong>승인 포인트 지급 예상 기간:</strong></p>
+        <p>1) 후기 승인: 작성 후 약 1주일</p>
+        <p>2) 포인트 지급: 작성 후 약 2주일</p>
+        <p style="margin-top:12px; padding: 10px; background: var(--gray-50); border-radius: 8px; color: var(--gray-500);">
+          <strong>예시)</strong> 4/27(월) 작성 완료<br>
+          &rarr; 후기 승인: 5/4(월) 이내<br>
+          &rarr; 포인트 지급: 5/11(월) 이내
+        </p>
+      </div>
+    </div>
+
+    <!-- NEW: Improvement Summary -->
+    <div class="meta-card" style="border: 2px solid var(--accent); border-radius: 16px;">
+      <h3 style="color: var(--accent);">V2 Improvements</h3>
+      <div class="improvement-list">
+        <div class="improvement-item">
+          <div class="imp-num">1</div>
+          <div class="imp-text"><strong>Countdown Timer</strong><br>마감 긴박감(FOMO)으로 즉시 행동 유도</div>
+        </div>
+        <div class="improvement-item">
+          <div class="imp-num">2</div>
+          <div class="imp-text"><strong>Live Participant Counter</strong><br>소셜 프루프 - "다른 사람도 하고 있다"</div>
+        </div>
+        <div class="improvement-item">
+          <div class="imp-num">3</div>
+          <div class="imp-text"><strong>Tier Bonus System</strong><br>3/5/10건 누적 보너스로 다건 리뷰 유도</div>
+        </div>
+        <div class="improvement-item">
+          <div class="imp-num">4</div>
+          <div class="imp-text"><strong>Best Reviews Carousel</strong><br>실제 리뷰 예시로 작성 허들 낮춤</div>
+        </div>
+        <div class="improvement-item">
+          <div class="imp-num">5</div>
+          <div class="imp-text"><strong>Floating CTA</strong><br>스크롤 어디서든 바로 참여 가능</div>
+        </div>
+        <div class="improvement-item">
+          <div class="imp-num">6</div>
+          <div class="imp-text"><strong>SNS Share Buttons</strong><br>X / LINE 공유로 바이럴 루프 형성</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-card">
+      <h3>Links</h3>
+      <div class="link-list">
+        <a class="link-item" href="https://wiki.team.musinsa.com/wiki/spaces/TeamGlobal/pages/314740810/PRD" target="_blank"><span class="icon">&#128196;</span> PRD 문서 (Confluence)</a>
+        <a class="link-item" href="https://docs.google.com/spreadsheets/d/1sY2s9hj7XNZRzcVJvZ4hcCyrw5Y-Dj98t5mw3T3p0uQ/edit?gid=1081916236#gid=1081916236" target="_blank"><span class="icon">&#128202;</span> 이벤트 스킴 스프레드시트</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Language Switch
+function switchLang(lang) {
+  const en = document.getElementById('langEn');
+  const jp = document.getElementById('langJp');
+  const btns = document.querySelectorAll('.lang-btn');
+  if (lang === 'en') {
+    en.style.display = 'block'; jp.style.display = 'none';
+    btns[0].classList.add('active'); btns[1].classList.remove('active');
+  } else {
+    en.style.display = 'none'; jp.style.display = 'block';
+    btns[1].classList.add('active'); btns[0].classList.remove('active');
+  }
+  document.getElementById('phoneContent').scrollTop = 0;
+}
+
+// Countdown Timer
+function updateCountdown() {
+  const end = new Date('2026-06-30T23:59:59');
+  const now = new Date();
+  const diff = end - now;
+  if (diff <= 0) return;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+  const pad = n => String(n).padStart(2, '0');
+  ['en', 'jp'].forEach(lang => {
+    const de = document.getElementById('cd-days-' + lang);
+    const he = document.getElementById('cd-hours-' + lang);
+    const me = document.getElementById('cd-mins-' + lang);
+    const se = document.getElementById('cd-secs-' + lang);
+    if (de) de.textContent = pad(days);
+    if (he) he.textContent = pad(hours);
+    if (me) me.textContent = pad(mins);
+    if (se) se.textContent = pad(secs);
+  });
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Live Counter Simulation
+function updateLiveCount() {
+  const base = 2847;
+  const increment = Math.floor(Math.random() * 3) + 1;
+  const el_en = document.getElementById('liveCount-en');
+  const el_jp = document.getElementById('liveCount-jp');
+  if (el_en) {
+    const current = parseInt(el_en.textContent.replace(/,/g, ''));
+    const next = current + increment;
+    const formatted = next.toLocaleString();
+    el_en.textContent = formatted;
+    if (el_jp) el_jp.textContent = formatted;
+  }
+}
+
+setInterval(updateLiveCount, 5000 + Math.random() * 3000);
+</script>
+
+</body>
+</html>
